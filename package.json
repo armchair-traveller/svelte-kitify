@@ -1,19 +1,31 @@
 {
   "name": "sveltekit-netlify",
-  "version": "0.0.1",
-  "scripts": {
-    "dev": "svelte-kit dev",
-    "build": "svelte-kit build",
-    "start": "svelte-kit start"
-  },
-  "devDependencies": {
-    "@sveltejs/adapter-netlify": "next",
-    "@sveltejs/kit": "next",
-    "svelte": "^3.35.0",
-    "vite": "^2.1.0"
-  },
+  "version": "1.0.0",
+  "private": true,
   "type": "module",
   "engines": {
-    "node": ">= 12.17.0"
+    "node": ">=22.17.0"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*",
+    "#stores/*": "./src/stores/*",
+    "#utils/*": "./src/utils/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-netlify": "^7.1.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.0",
+    "vite": "^8.4.2"
   }
 }

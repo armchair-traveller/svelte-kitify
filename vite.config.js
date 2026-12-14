@@ -1,19 +1,11 @@
-// Consult https://vitejs.dev/config/ to learn about these options
-import { join } from "path";
-import { readFileSync } from "fs";
-import { cwd } from "process";
+import adapter from "@sveltejs/adapter-netlify";
+import { sveltekit } from "@sveltejs/kit/vite";
+import { defineConfig } from "vite";
 
-const pkg = JSON.parse(readFileSync(join(cwd(), "package.json")));
-
-/** @type {import('vite').UserConfig} */
-export default {
-  resolve: {
-    alias: {
-      $stores: resolve("src/stores"),
-      $utils: resolve("src/utils"),
-    },
-  },
-  ssr: {
-    noExternal: Object.keys(pkg.dependencies || {}),
-  },
-};
+export default defineConfig({
+  plugins: [
+    sveltekit({
+      adapter: adapter(),
+    }),
+  ],
+});
