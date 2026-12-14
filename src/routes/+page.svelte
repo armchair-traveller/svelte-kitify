@@ -1,6 +1,10 @@
 <script>
-	import Counter from '$lib/Counter.svelte';
+	import Counter from '#lib/Counter.svelte';
 </script>
+
+<svelte:head>
+	<title>Svelte Kitify</title>
+</svelte:head>
 
 <main>
 	<h1>Hello world!</h1>
@@ -11,8 +15,9 @@
 </main>
 
 <style>
-	:root {
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+	:global(:root) {
+		font-family:
+			-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
 			'Open Sans', 'Helvetica Neue', sans-serif;
 	}
 
